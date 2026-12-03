@@ -1,0 +1,6 @@
+{
+  "name": "Counterfeit Product Detection ML",
+  "description": "Machine learning platform for counterfeit product detection using Random Forest classification, Isolation Forest anomaly detection, and CSV dataset analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

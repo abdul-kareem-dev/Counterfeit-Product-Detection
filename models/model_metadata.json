@@ -1,0 +1,250 @@
+{
+  "dataset_name": "counterfeit_product_detection_10000_rows_10_columns.csv",
+  "trained_at": "2026-12-03T16:37:07.512520+00:00",
+  "evaluation_scope": "Held-Out Test Set (20% Stratified Split)",
+  "split": {
+    "total_records": 10000,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "test_size_ratio": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "test_class_support": {
+      "Counterfeit": 787,
+      "Genuine": 1213
+    }
+  },
+  "random_forest": {
+    "config": {
+      "n_estimators": 250,
+      "random_state": 42,
+      "class_weight": "balanced",
+      "min_samples_leaf": 2,
+      "excluded_features": [
+        "product_id",
+        "authenticity_label"
+      ]
+    },
+    "metrics": {
+      "accuracy": 0.996,
+      "precision": 0.9962,
+      "recall": 0.9936,
+      "f1_score": 0.9949,
+      "roc_auc": 0.9997
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Counterfeit",
+        "Genuine"
+      ],
+      "matrix": [
+        [
+          782,
+          5
+        ],
+        [
+          3,
+          1210
+        ]
+      ],
+      "true_counterfeit_pred_counterfeit": 782,
+      "true_counterfeit_pred_genuine": 5,
+      "true_genuine_pred_counterfeit": 3,
+      "true_genuine_pred_genuine": 1210
+    },
+    "classification_report": {
+      "Counterfeit": {
+        "precision": 0.9962,
+        "recall": 0.9936,
+        "f1_score": 0.9949,
+        "support": 787
+      },
+      "Genuine": {
+        "precision": 0.9959,
+        "recall": 0.9975,
+        "f1_score": 0.9967,
+        "support": 1213
+      },
+      "macro avg": {
+        "precision": 0.996,
+        "recall": 0.9956,
+        "f1_score": 0.9958,
+        "support": 2000
+      },
+      "weighted avg": {
+        "precision": 0.996,
+        "recall": 0.996,
+        "f1_score": 0.996,
+        "support": 2000
+      }
+    },
+    "feature_importance": [
+      {
+        "raw_feature": "numerical__packaging_quality_score",
+        "feature": "Packaging Quality Score",
+        "importance": 0.38003
+      },
+      {
+        "raw_feature": "numerical__seller_rating",
+        "feature": "Seller Rating",
+        "importance": 0.27162
+      },
+      {
+        "raw_feature": "numerical__manufacturer_details_match",
+        "feature": "Manufacturer Details Match",
+        "importance": 0.12567
+      },
+      {
+        "raw_feature": "numerical__qr_code_valid",
+        "feature": "Qr Code Valid",
+        "importance": 0.12431
+      },
+      {
+        "raw_feature": "numerical__barcode_valid",
+        "feature": "Barcode Valid",
+        "importance": 0.07216
+      },
+      {
+        "raw_feature": "numerical__listed_price",
+        "feature": "Listed Price",
+        "importance": 0.01921
+      },
+      {
+        "raw_feature": "categorical__product_category_Food",
+        "feature": "Category: Food",
+        "importance": 0.00067
+      },
+      {
+        "raw_feature": "categorical__product_category_Clothing",
+        "feature": "Category: Clothing",
+        "importance": 0.00056
+      },
+      {
+        "raw_feature": "categorical__product_category_Pharmaceuticals",
+        "feature": "Category: Pharmaceuticals",
+        "importance": 0.00048
+      },
+      {
+        "raw_feature": "categorical__product_category_Cosmetics",
+        "feature": "Category: Cosmetics",
+        "importance": 0.00047
+      },
+      {
+        "raw_feature": "categorical__product_category_Electronics",
+        "feature": "Category: Electronics",
+        "importance": 0.00047
+      },
+      {
+        "raw_feature": "categorical__brand_CoreAudio",
+        "feature": "Brand: CoreAudio",
+        "importance": 0.00036
+      }
+    ]
+  },
+  "isolation_forest": {
+    "config": {
+      "n_estimators": 250,
+      "contamination": "auto",
+      "random_state": 42,
+      "trained_without_labels": true
+    },
+    "metrics_against_test_labels": {
+      "accuracy": 0.6545,
+      "precision": 0.9,
+      "recall": 0.1372,
+      "f1_score": 0.2381
+    },
+    "anomaly_distribution": {
+      "anomaly_count": 120,
+      "normal_count": 1880,
+      "anomaly_pct": 6.0,
+      "normal_pct": 94.0
+    },
+    "score_histogram": {
+      "labels": [
+        "-0.067 to -0.052",
+        "-0.052 to -0.038",
+        "-0.038 to -0.023",
+        "-0.023 to -0.009",
+        "-0.009 to 0.006",
+        "0.006 to 0.020",
+        "0.020 to 0.035",
+        "0.035 to 0.049",
+        "0.049 to 0.064",
+        "0.064 to 0.078"
+      ],
+      "anomaly": [
+        4,
+        6,
+        5,
+        32,
+        73,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        0,
+        0,
+        85,
+        401,
+        402,
+        157,
+        487,
+        348
+      ]
+    },
+    "interpretation_note": "Isolation Forest is an unsupervised anomaly detector trained without authenticity_label. An anomaly flag (-1) denotes an unusual attribute combination relative to the training distribution, not definitive proof of counterfeiting."
+  },
+  "comparison": [
+    {
+      "algorithm": "Random Forest Classifier (Supervised)",
+      "accuracy": 0.996,
+      "precision": 0.9962,
+      "recall": 0.9936,
+      "f1_score": 0.9949,
+      "roc_auc": 0.9997
+    },
+    {
+      "algorithm": "Isolation Forest (Unsupervised Anomaly Flag vs Ground Truth)",
+      "accuracy": 0.6545,
+      "precision": 0.9,
+      "recall": 0.1372,
+      "f1_score": 0.2381,
+      "roc_auc": null
+    }
+  ],
+  "reference_stats": {
+    "seller_rating_median": 4.0,
+    "packaging_quality_median": 7.4,
+    "listed_price_median": 135.745,
+    "categories": [
+      "Clothing",
+      "Cosmetics",
+      "Electronics",
+      "Food",
+      "Pharmaceuticals"
+    ],
+    "brands": [
+      "Apex",
+      "BioCare",
+      "CoreAudio",
+      "DailyHarvest",
+      "DermaPlus",
+      "FreshVale",
+      "GlowLab",
+      "LuxeSkin",
+      "MediTrust",
+      "NorthPeak",
+      "NovaTech",
+      "PureGrain",
+      "UrbanWear",
+      "Veloce",
+      "WellMed"
+    ]
+  }
+}
